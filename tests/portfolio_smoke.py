@@ -25,7 +25,8 @@ with sync_playwright() as p:
  page.screenshot(path='/tmp/micv-quotes.png')
  for slug,domain in [('vyneural','https://www.vyneural.cl/'),('aphanes-lab','https://aphanes-lab.vercel.app/'),('ocaranza','https://ocaranza.vercel.app/')]:
   page.goto(url);page.locator(f'.showcase-card[href="/proyectos/{slug}/"]').click()
-  assert page.locator('a.action.primary').get_attribute('href')==domain
+  assert page.locator('header.case-header a.action.primary').get_attribute('href')==domain
+  assert all(link.get_attribute('href')==domain for link in page.locator('.project-detail a.action.primary').all())
   assert page.locator('.gallery-slide:visible').count()==1
   assert page.locator('.gallery-slide:visible img').evaluate('i=>i.complete&&i.naturalWidth>0') or page.locator('.gallery-slide:visible img').evaluate("i=>i.decode().then(()=>i.naturalWidth>0)")
   page.locator('.gallery-next').click();assert page.locator('.gallery-count').inner_text().startswith('2 /');assert page.locator('.gallery-slide:visible').count()==1

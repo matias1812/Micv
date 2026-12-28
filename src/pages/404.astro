@@ -1,16 +1,16 @@
 ---
-import Container from "@components/container.astro";
 import Layout from "@layouts/Layout.astro";
 import T from "@components/T.astro";
 ---
-
-<Layout title="404 Not Found">
-  <Container>
-    <div class="min-h-[calc(100vh-16rem)] flex items-center justify-center">
-      <div class="mt-16 text-center">
-        <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">404</h1>
-        <p class="text-lg mt-4 text-slate-600"><T es="Página no encontrada." en="Page not found."/></p>
-      </div>
-    </div>
-  </Container>
+<Layout title="Página no encontrada" titleEn="Page not found" pageType="error">
+  <main class="shell error-stage">
+   <div class="error-copy">
+    <div class="eyebrow"><i class="status-dot"></i><T es="Señal perdida · Error 404" en="Signal lost · Error 404"/></div>
+    <h1><T es="Fuera de" en="Out of"/><br/><strong><T es="órbita." en="orbit."/></strong></h1>
+    <p class="lead"><T es="Parece que la página que buscas cambió de dirección o ya no existe. Volvamos a un punto conocido." en="It looks like the page you’re looking for moved or no longer exists. Let’s return to a known point."/></p>
+    <div class="hero-actions"><a class="action primary" href="/"><T es="← Volver al inicio" en="← Back to home"/></a><a class="action" href="/#projects"><T es="Ver proyectos" en="View projects"/> ↗</a></div>
+    <a class="error-contact" href="/contact/"><T es="¿Encontraste un enlace roto? Contáctame." en="Found a broken link? Contact me."/></a>
+   </div>
+   <div class="error-visual" aria-hidden="true"><div class="error-orbit orbit-a"></div><div class="error-orbit orbit-b"></div><div class="error-orbit orbit-c"></div><div class="error-number">404</div><div class="error-coordinates">ERR / 404 <span>·</span> LOST SIGNAL</div></div>
+  </main>
 </Layout>

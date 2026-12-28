@@ -3,7 +3,7 @@ import Navbar from "@components/navbar/navbar.astro";
 import Footer from "@components/footer.astro";
 import "@fontsource-variable/inter/index.css";
 import "../styles/site.css";
-const { title = "", titleEn = title } = Astro.props;
+const { title = "", titleEn = title, pageType = "default" } = Astro.props;
 const makeTitle = title ? title + " | Matías Torres" : "Matías Torres | Desarrollador Full Stack";
 const englishTitle = titleEn ? titleEn + " | Matías Torres" : "Matías Torres | Full Stack Developer";
 ---
@@ -17,15 +17,17 @@ const englishTitle = titleEn ? titleEn + " | Matías Torres" : "Matías Torres |
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <title>{makeTitle}</title>
     <script is:inline>
-      (()=>{const r=document.documentElement;try{const l=localStorage.getItem('portfolio-language'),t=localStorage.getItem('portfolio-theme');if(l==='en'||l==='es')r.lang=l;if(t==='dark'||t==='light')r.dataset.theme=t;}catch{}})();
+      (()=>{const r=document.documentElement;r.dataset.portfolioLoading='true';window.setTimeout(()=>{delete r.dataset.portfolioLoading},2500);try{const l=localStorage.getItem('portfolio-language'),t=localStorage.getItem('portfolio-theme');if(l==='en'||l==='es')r.lang=l;if(t==='dark'||t==='light')r.dataset.theme=t;}catch{}})();
     </script>
   </head>
-  <body>
+  <body data-page={pageType}>
+    <div class="portfolio-loader" role="status" aria-live="polite"><div class="loader-card"><div class="loader-orbit" aria-hidden="true"><i></i><i></i><span class="loader-mark">MT<span>.</span></span></div><strong>Matías Torres</strong><span class="loader-label" data-language="es">Cargando el portfolio</span><span class="loader-label" data-language="en">Loading the portfolio</span><span class="loader-progress" aria-hidden="true"></span></div></div>
     <a class="skip-link" href="#page-content"><span data-language="es">Saltar al contenido</span><span data-language="en">Skip to content</span></a>
     <div aria-hidden="true" class="backdrop"><canvas id="webgl-background"></canvas></div>
     <Navbar/>
     <div id="page-content"><slot/></div>
     <Footer/>
     <script src="/webgl-background.js" is:inline defer></script>
+    <script src="/portfolio-loading.js" is:inline defer></script>
   </body>
 </html>

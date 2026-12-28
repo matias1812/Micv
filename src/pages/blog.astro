@@ -31,7 +31,7 @@ publishedBlogEntries.sort(function (a, b) {
             <li>
               <a href={`/blog/${blogPostEntry.slug}`}>
                 <div class="grid md:grid-cols-2 gap-5 md:gap-10 items-center">
-                  <img src={blogPostEntry.data.image.src} alt={blogPostEntry.data.image.alt} loading="lazy" class="w-full rounded-md" />
+                  <img src={blogPostEntry.data.image.src} alt={blogPostEntry.data.image.alt} loading="lazy" class="blog-cover w-full rounded-md" />
                   <div>
                     <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
                       <T es={blogPostEntry.data.category} en={posts[blogPostEntry.data.title]?.category ?? blogPostEntry.data.category}/>
@@ -49,7 +49,7 @@ publishedBlogEntries.sort(function (a, b) {
                       <time
                         class="text-gray-400"
                         datetime={blogPostEntry.data.publishDate.toISOString()}>
-                        {blogPostEntry.data.publishDate.toDateString()}
+                        <T es={new Intl.DateTimeFormat("es-CL",{dateStyle:"medium",timeZone:"UTC"}).format(blogPostEntry.data.publishDate)} en={new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(blogPostEntry.data.publishDate)}/>
                       </time>
                     </div>
                   </div>
@@ -61,4 +61,8 @@ publishedBlogEntries.sort(function (a, b) {
       </ul>
     </main>
   </Container>
+  </div>
 </Layout>
+<style>
+.blog-cover{aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line);background:var(--panel);}
+</style>

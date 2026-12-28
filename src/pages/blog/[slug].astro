@@ -36,8 +36,8 @@ const { Content } = await entry.render();
           >
         </div>
         
-        <div class="flex flex-row ">
-          <img src={entry.data.image.src} alt="" class="w-[8rem] lg:w-[10rem] flex">
+        <div class="flex flex-row items-center gap-4">
+          {entry.slug==="vyneural-spa" ? <img src="/projects/vyneural-logo.png" alt="Vyneural" class="article-brand"/> : <img src={entry.data.image.src} alt="" class="w-[8rem] lg:w-[10rem] flex">}
           <h1 class="text-3xl lg:text-5xl font-bold lg:tracking-tight mt-1 lg:leading-tight">
             <T es={entry.data.title} en={posts[entry.data.title]?.title ?? entry.data.title}/>
           </h1>
@@ -50,7 +50,7 @@ const { Content } = await entry.render();
           <time
           class="text-gray-400"
           datetime={entry.data.publishDate.toISOString()}>
-          {entry.data.publishDate.toDateString()}
+          <T es={new Intl.DateTimeFormat("es-CL",{dateStyle:"medium",timeZone:"UTC"}).format(entry.data.publishDate)} en={new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(entry.data.publishDate)}/>
         </time>
         <span class="text-gray-400 hidden md:block">•</span>
         <div class="w-full md:w-auto flex flex-wrap gap-3">
@@ -83,3 +83,6 @@ const { Content } = await entry.render();
   </Container>
 </div>
 </Layout>
+<style>
+.article-brand{width:clamp(62px,12vw,96px);height:auto;aspect-ratio:1;object-fit:contain;flex:none;border:1px solid var(--line);border-radius:15px;background:#101721;}
+</style>

@@ -1,6 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { Picture } from "@astrojs/image/components";
+import T from "@components/T.astro";
 import { getCollection } from "astro:content";
 import Container from "@components/container.astro";
 
@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 }
 ---
 
-<Layout title={`certificado ${id}`}>
+<Layout title={`Certificado ${id}`} titleEn={`Certificate ${id}`}>
   <div class="pt-10 lg:pt-32">
     <Container>
       <div class="flex flex-row justify-between mt-[3rem]">
@@ -31,19 +31,11 @@ export async function getStaticPaths() {
         <a
         href="/certificados"
         class="bg-gray-100 px-5 py-3 rounded-md hover:bg-gray-200"
-        >← Back</a
+        ><T es="← Volver" en="← Back"/></a
         >
       </div>
       <div class="gap-10 mx-auto max-w-3xl mt-12">
-        <Picture
-        src={certificado.data.avatar.src}
-        alt={certificado.data.avatar.alt}
-        position="center"
-        sizes="(max-width-auto}"
-        widths={[5000]}
-        aspectRatio="800:600"
-        class="w-full rounded-md"
-        />
+        <img src={certificado.data.avatar.src} alt={certificado.data.name} class="w-full rounded-md" />
         <Container />
       </div>
     </Container>

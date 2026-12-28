@@ -2,7 +2,7 @@
 draft: false
 title: "Mi enfoque"
 image: {
-    src: "https://1000marcas.net/wp-content/uploads/2020/01/Logo-Linkedin.png",
+    src: "/blog-images/mi-enfoque.png",
     alt: "full stack web development"
 }
 href: "https://github.com/matias1812/clon_twiter"

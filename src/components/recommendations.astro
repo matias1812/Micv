@@ -1,5 +1,5 @@
 ---
-import { Picture } from "@astrojs/image/components";
+import T from "./T.astro";
 
 const recommendations = [
   {
@@ -23,37 +23,19 @@ const recommendations = [
 ];
 ---
 
-<style>
-  .scrollable-content {
-    max-height: 8rem;
-    overflow-y: scroll;
-  }
-</style>
-
-<h1 class="text-start mt-10 lg:mt-24 text-4xl lg:text-5xl font-bold">Recomendaciones:</h1>
-<div class="flex flex-col md:flex-row lg:flex-row gap-10 px-2 lg:px-20 pt-10">
-  {recommendations.map((rec) => (
-    <div class="border p-4 rounded-lg shadow-md w-full h-auto mb-[0.2rem]" >
-      <a href={rec.url}>
-        <div class="flex flex-row items-center">
-          <Picture
-            src={rec.img}
-            alt="Astronaut in the air"
-            widths={[200, 400, 200]}
-            aspectRatio="4:4"
-            sizes="(max-width: 200px) 100vw, 50px"
-            loading="eager"
-            format="avif"
-            class="rounded-3xl mr-2"
-        />
-          <h2 class="text-xl font-bold">{rec.name}</h2>
-        </div>
-        <p class="text-gray-500 text-xs mt-2">{rec.relationship}</p>
-      </a>
-      <div class="mt-2 w-full scrollable-content">
-        {rec.content}
-      </div>
-      <p class="mt-2 text-sm text-gray-400">{rec.date}</p>
-    </div>
-  ))}
-</div>
+<section class="section" id="recommendations">
+  <span class="section-label">05 / <T es="Referencias" en="References"/></span>
+  <h2><T es="Recomendaciones" en="Recommendations"/></h2>
+  <div class="quotes">
+    {recommendations.map(rec=><article class="quote">
+      <a href={rec.url} target="_blank" rel="noopener noreferrer">{rec.name} ↗</a>
+      <p class="text-sm">{rec.relationship}</p>
+      <blockquote>
+         <p data-language="es">“{rec.content}”</p>
+         <p data-language="en">{rec.id===2 ? "Summary of the original Spanish recommendation: Iván highlighted Matías’s commitment, creativity, JavaScript and React skills, ability to solve technical problems, and collaboration during his Globant internship." : "Summary of the original Spanish recommendation: Justo Miguel highlighted Matías’s talent and dedication as a front-end developer, his positive attitude, willingness to learn and strong practical web development skills."}</p>
+      </blockquote>
+      <details data-language="en"><summary>Read the original Spanish recommendation</summary><p lang="es">“{rec.content}”</p></details>
+      <p class="text-sm"><T es={rec.date} en={rec.id===2?"July 26, 2024 · Internship mentor":"July 24, 2024 · Direct supervisor"}/></p>
+    </article>)}
+  </div>
+</section>

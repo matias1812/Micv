@@ -2,7 +2,7 @@
 draft: false
 title: "Mi paso por Globant"
 image: {
-    src: "https://forbes.es/wp-content/uploads/2023/08/fotonoticia_20230822112020_9999.jpg",
+    src: "/blog-images/mi-paso-por-globant.jpg",
     alt: "Desarrollo mobil"
 }
 href: ""

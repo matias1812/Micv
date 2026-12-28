@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { Picture } from "@astrojs/image/components";
+import T from "@components/T.astro";
+import {certNames} from "../../utils/translations";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
@@ -12,11 +13,11 @@ const certificados = await getCollection("team", ({ data }) => {
 ---
 
 
-<Layout title="certificados" >
+<Layout title="Certificados" titleEn="Certificates">
   <div class="pt-32">
     <Container >
       <div class="flex justify-center text-center text-5xl font-bold ">
-        <h1>Mis certificados:</h1>
+        <h1><T es="Mis certificados" en="My certificates"/></h1>
       </div>
       <div class="grid md:grid-cols-3 gap-10 mx-auto max-w-6xl mt-12"
       >
@@ -27,22 +28,12 @@ const certificados = await getCollection("team", ({ data }) => {
           >
         <div class="group">
             <div class="max-w-full aspect-square">
-              <Picture
-                src={certificado.data.avatar.src}
-                alt={certificado.data.avatar.alt}
-                sizes="(max-width: 1000px) 100vw, 400px"
-                widths={[200, 1400]}
-                aspectRatio="4:4"
-                background="#ffffff"
-                fit="cover"
-                position="center"
-                class="w-full rounded-md group-hover:-translate-y-1 group-hover:shadow-xl"
-                />
+              <img src={certificado.data.avatar.src} alt={certificado.data.name} loading="lazy" class="w-full rounded-md group-hover:-translate-y-1" />
             </div>
 
             <div class="mt-4 text-center">
               <h2 class="text-lg text-gray-800">
-                {certificado.data.name}
+                <T es={certificado.data.name} en={certNames[certificado.data.id] ?? certificado.data.name}/>
               </h2>
               <h3 class="text-sm text-slate-500">
                 {certificado.data.title}

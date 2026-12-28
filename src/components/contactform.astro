@@ -1,5 +1,6 @@
 ---
 import Button from "./ui/button.astro";
+import T from "./T.astro";
 ---
 
 <form
@@ -13,43 +14,43 @@ import Button from "./ui/button.astro";
   <div class="mb-5">
     <input
       type="text"
-      placeholder="Nombre de empresa o interesado"
+      placeholder="Nombre de empresa o interesado" data-placeholder-es="Nombre de empresa o interesado" data-placeholder-en="Name or company" aria-label="Nombre" data-label-es="Nombre" data-label-en="Name"
       required
       class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
       name="name"
     />
     <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
-      Inguesa tu nombre completo.
+      <T es="Ingresa tu nombre completo." en="Enter your full name."/>
     </div>
   </div>
   <div class="mb-5">
     <label for="email_address" class="sr-only">Gmail</label><input
       id="email_address"
       type="email"
-      placeholder="Email Address"
+      placeholder="Correo electrónico" data-placeholder-es="Correo electrónico" data-placeholder-en="Email address"
       name="email"
       required
       class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
     />
     <div class="empty-feedback text-red-400 text-sm mt-1">
-      Porfavor ingresa tu Gmail
+      <T es="Ingresa tu correo electrónico." en="Enter your email address."/>
     </div>
     <div class="invalid-feedback text-red-400 text-sm mt-1">
-      Porfavor ingresa un Gmail valido.
+      <T es="Ingresa un correo válido." en="Enter a valid email address."/>
     </div>
   </div>
   <div class="mb-3">
     <textarea
       name="message"
       required
-      placeholder="Tu mensaje"
+      placeholder="Tu mensaje" data-placeholder-es="Tu mensaje" data-placeholder-en="Your message" aria-label="Mensaje" data-label-es="Mensaje" data-label-en="Message"
       class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none h-36 focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
     ></textarea>
     <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
-      Porfavor ingresa tu mensaje
+      <T es="Ingresa tu mensaje." en="Enter your message."/>
     </div>
   </div>
-  <Button type="submit" size="lg" block>Enviar</Button>
+  <Button type="submit" size="lg" block><T es="Enviar" en="Send"/></Button>
   <div id="result" class="mt-3 text-center"></div>
 </form>
 
@@ -88,7 +89,8 @@ import Button from "./ui/button.astro";
     const object = Object.fromEntries(formData);
     const json = JSON.stringify(object);
 
-    result.innerHTML = "Enviando";
+    result.style.display = "block";
+    result.textContent = document.documentElement.lang === "en" ? "Sending..." : "Enviando...";
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -102,16 +104,16 @@ import Button from "./ui/button.astro";
         let json = await response.json();
         if (response.status == 200) {
           result.classList.add("text-green-500");
-          result.innerHTML = json.message;
+          result.textContent = json.message;
         } else {
           console.log(response);
           result.classList.add("text-red-500");
-          result.innerHTML = json.message;
+          result.textContent = json.message;
         }
       })
       .catch((error) => {
         console.log(error);
-        result.innerHTML = "¡Algo salió mal!";
+        result.textContent = document.documentElement.lang === "en" ? "Something went wrong." : "¡Algo salió mal!";
       })
       .then(function () {
         form.reset();

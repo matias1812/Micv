@@ -1,110 +1,58 @@
 ---
-import Link from "@components/ui/link.astro";
-import Dropdown from "./dropdown.astro";
-import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
-import Container from "@components/container.astro";
-
-const menuitems = [
-  {
-    title: "Home",
-    path: "/",
-  },
-  {
-    title: "Certificados",
-    path: "/certificados",
-  },
-  {
-    title: "Blog",
-    path: "/blog",
-  },
-  {
-    title: "Contacto",
-    path: "/contact",
-  },
+import T from "../T.astro";
+const items = [
+  { es: "Inicio", en: "Home", href: "/" },
+  { es: "Proyectos", en: "Projects", href: "/#projects" },
+  { es: "Certificados", en: "Certificates", href: "/certificados/" },
+  { es: "Blog", en: "Blog", href: "/blog/" },
+  { es: "Contacto", en: "Contact", href: "/contact/" },
 ];
 ---
-
-<style>
-  .menu-item a {
-    position: relative;
-    overflow: hidden;
-    transition: color 0.3s ease;
-  }
-  .menu-item a::before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 2px;
-    bottom: 0;
-    left: -100%;
-    background-color: #6366f1; /* Tailwind Indigo-500 */
-    transition: left 0.3s ease;
-  }
-  .menu-item a:hover::before {
-    left: 0;
-  }
-  .menu-item a:hover {
-    color: #1f2937; /* Tailwind Gray-900 */
-  }
-  .brand {
-    display: inline-block;
-    animation: none;
-  }
-  .brand:hover {
-    animation: rotate 1s ease-in-out;
-  }
-  @keyframes rotate {
-    from {
-      transform: rotateX(0);
-    }
-    to {
-      transform: rotateX(360deg);
-    }
-  }
-</style>
-
-<header class="flex fixed w-[100%] z-50 bg-white h-[3rem] lg:h-[6rem] flex-col lg:flex-row justify-between items-center">
-  <Astronav>
-    <div class="flex w-full lg:w-auto items-center justify-between px-5 pt-3">
-      <a href="/" class="text-lg ">
-        <span class="font-bold text-slate-800 brand">Matias</span><span class="text-slate-500 brand">Torres</span>
-      </a>
-      <div class="block lg:hidden menu-icon">
-        <MenuIcon class="w-6 h-6 text-gray-800" />
-      </div>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand-link" href="/" aria-label="Matías Torres">
+      <span class="brand-mark" aria-hidden="true">MT<span>.</span></span>
+      <span>Matías <strong>Torres</strong></span>
+    </a>
+    <button type="button" class="menu-toggle nav-action" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" data-label-es="Abrir menú" data-label-en="Open menu" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
+    <nav id="main-nav" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation" class="nav-links">
+      {items.map(item => <a href={item.href}><T es={item.es} en={item.en}/></a>)}
+    </nav>
+    <div class="nav-controls">
+      <button type="button" class="nav-action language-toggle" id="language-toggle" aria-label="Cambiar idioma a inglés"><span aria-hidden="true">ES</span><span>|</span><span aria-hidden="true">EN</span></button>
+      <button type="button" class="nav-action theme-toggle" id="theme-toggle" aria-label="Cambiar tema"><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span></button>
     </div>
-    <MenuItems class="hidden lg:flex lg:flex-row lg:gap-3 lg:mt-0 menu-items">
-      <ul class="flex flex-col lg:flex-row lg:gap-3 mr-8">
-        {menuitems.map((item) => (
-          <li class="menu-item">
-            <a href={item.path} class="flex lg:px-3 py-2 text-gray-600 hover:text-gray-900">
-              {item.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </MenuItems>
-    <div class="lg:hidden bg-white w-[100%] hidden menu-items">
-      <ul class="flex flex-col gap-3">
-        {menuitems.map((item) => (
-          <li class="menu-item">
-            <a href={item.path} class="block text-gray-600 hover:text-gray-900 py-2 px-4 pb-4">
-              {item.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </Astronav>
+  </div>
 </header>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const menuIcon = document.querySelector('.menu-icon');
-    const menuItems = document.querySelectorAll('.menu-items');
-
-    menuIcon.addEventListener('click', () => {
-      menuItems.forEach(item => item.classList.toggle('hidden'));
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const langButton = document.getElementById('language-toggle');
+    const themeButton = document.getElementById('theme-toggle');
+    const menuButton = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+    function update(){
+      const en = root.lang==='en';
+      langButton.setAttribute('aria-label',en?'Switch to Spanish':'Cambiar a inglés');
+      langButton.setAttribute('title',en?'Español':'English');
+      themeButton.setAttribute('aria-label',en?'Switch color theme':'Cambiar tema');
+      themeButton.setAttribute('title',en?'Switch color theme':'Cambiar tema');
+      themeButton.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));
+      root.querySelectorAll('[data-placeholder-es]').forEach(el=>el.placeholder=en?el.dataset.placeholderEn:el.dataset.placeholderEs);
+      root.querySelectorAll('[data-label-es]').forEach(el=>el.setAttribute('aria-label',en?el.dataset.labelEn:el.dataset.labelEs));
+      document.title = en ? root.dataset.titleEn : root.dataset.titleEs;
+    }
+    langButton.addEventListener('click',()=>{
+      root.lang=root.lang==='en'?'es':'en'; save('portfolio-language',root.lang); update();
     });
-  });
+    themeButton.addEventListener('click',()=>{
+      root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'; save('portfolio-theme',root.dataset.theme); update();
+    });
+    const close=()=>{menuButton.setAttribute('aria-expanded','false');nav.classList.remove('is-open')};
+    menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true'; if(open)close();else{menuButton.setAttribute('aria-expanded','true');nav.classList.add('is-open')}});
+    nav.addEventListener('click', e=>{if(e.target.closest('a'))close()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+    update();
+  })();
 </script>

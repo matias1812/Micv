@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { Picture } from "@astrojs/image/components";
+import T from "@components/T.astro";
+import {posts} from "../utils/translations";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
@@ -20,8 +21,8 @@ publishedBlogEntries.sort(function (a, b) {
   <div class="pt-32">
     <Container >
       <div class="flex justify-center text-center flex-col  ">
-        <h1 class="text-5xl font-bold">Mi blog:</h1>
-        <h2>Mi camino como Full Stack JavaScript</h2>
+        <h1 class="text-5xl font-bold"><T es="Mi blog" en="My blog"/></h1>
+        <h2><T es="Mi camino como desarrollador Full Stack" en="My journey as a Full Stack developer"/></h2>
       </div>
     <main class="mt-6">
       <ul class="grid gap-16 max-w-4xl mx-auto">
@@ -30,26 +31,14 @@ publishedBlogEntries.sort(function (a, b) {
             <li>
               <a href={`/blog/${blogPostEntry.slug}`}>
                 <div class="grid md:grid-cols-2 gap-5 md:gap-10 items-center">
-                  <Picture
-                    src={blogPostEntry.data.image.src}
-                    alt={blogPostEntry.data.image.alt}
-                    sizes="(max-width: 800px) 100vw, 800px"
-                    widths={[200, 400, 800]}
-                    aspectRatio="16:9"
-                    background="#ffffff"
-                    fit="cover"
-                    position="center"
-                    loading={index <= 2 ? "eager" : "lazy"}
-                    decoding={index <= 2 ? "sync" : "async"}
-                    class="w-full rounded-md"
-                  />
+                  <img src={blogPostEntry.data.image.src} alt={blogPostEntry.data.image.alt} loading="lazy" class="w-full rounded-md" />
                   <div>
                     <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
-                      {blogPostEntry.data.category}
+                      <T es={blogPostEntry.data.category} en={posts[blogPostEntry.data.title]?.category ?? blogPostEntry.data.category}/>
                     </span>
 
                     <h2 class="text-3xl font-semibold leading-snug tracking-tight mt-1 ">
-                      {blogPostEntry.data.title}
+                      <T es={blogPostEntry.data.title} en={posts[blogPostEntry.data.title]?.title ?? blogPostEntry.data.title}/>
                     </h2>
 
                     <div class="flex gap-2 mt-3">

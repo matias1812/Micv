@@ -4,6 +4,8 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Link from "@components/ui/link.astro";
 import { Icon } from "astro-icon";
+import T from "@components/T.astro";
+import {posts} from "../../utils/translations";
 
 // Generate a new path for every collection entry
 export async function getStaticPaths() {
@@ -19,25 +21,25 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<Layout title={entry.data.title}>
+<Layout title={entry.data.title} titleEn={posts[entry.data.title]?.title ?? entry.data.title}>
   <div class="pt-32">
     <Container>
       <div class="mx-auto max-w-3xl mt-400">
         <div class="flex flex-row justify-between mt-8">
           <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
-            {entry.data.category}
+            <T es={entry.data.category} en={posts[entry.data.title]?.category ?? entry.data.category}/>
           </span>
           <a
           href="/blog"
           class="bg-gray-100 px-5 py-3 rounded-md hover:bg-gray-200"
-          >← Back</a
+          ><T es="← Volver" en="← Back"/></a
           >
         </div>
         
         <div class="flex flex-row ">
           <img src={entry.data.image.src} alt="" class="w-[8rem] lg:w-[10rem] flex">
           <h1 class="text-3xl lg:text-5xl font-bold lg:tracking-tight mt-1 lg:leading-tight">
-            {entry.data.title}
+            <T es={entry.data.title} en={posts[entry.data.title]?.title ?? entry.data.title}/>
           </h1>
         </div>
         <div class="flex gap-2 mt-3 items-center flex-wrap md:flex-nowrap">
@@ -63,7 +65,7 @@ const { Content } = await entry.render();
     <div class="flex justify-center items-center">
     </div>
     <div class="mx-auto prose prose-lg mt-6 max-w-3xl">
-      <Content />
+      <div data-language="es" lang="es"><Content/></div><div data-language="en" lang="en">{posts[entry.data.title] ? posts[entry.data.title].body.map(paragraph=><p>{paragraph}</p>) : <p>Original article in Spanish.</p>}</div>
     </div>
     {entry.data.href && (
       <div class="flex flex-row items-center justify-center mt-4">
@@ -74,7 +76,7 @@ const { Content } = await entry.render();
           class="flex flex-row items-center justify-center w-[15rem]"
           target="_blank">
           <Icon class="text-white w-10 h-10 m-1" name="bx:bxl-github" />
-          Repo del proyecto
+          <T es="Repositorio del proyecto" en="Project repository"/>
         </Link>
       </div>
     )}

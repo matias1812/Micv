@@ -1,59 +1,31 @@
 ---
-import { SEO } from "astro-seo";
 import Navbar from "@components/navbar/navbar.astro";
 import Footer from "@components/footer.astro";
 import "@fontsource-variable/inter/index.css";
-
-export interface Props {
-  title: string;
-}
-
-
-
-const { title } = Astro.props;
-
-const makeTitle = title
-  ? title + " | " + "Matias Torres"
-  : "Matias Torres - curriculum vitae";
+import "../styles/site.css";
+const { title = "", titleEn = title } = Astro.props;
+const makeTitle = title ? title + " | Matías Torres" : "Matías Torres | Desarrollador Full Stack";
+const englishTitle = titleEn ? titleEn + " | Matías Torres" : "Matías Torres | Full Stack Developer";
 ---
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" data-theme="dark" data-title-es={makeTitle} data-title-en={englishTitle}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-
-    <SEO
-      title={makeTitle}
-      description="Mi portafolio y blog personal."
-      twitter={{
-        creator: "@Matias_torres",
-        site: "",
-        card: "summary_large_image",
-      }}
-      openGraph={{
-        basic: {
- 
-          type: "website",
-          title: `Matias Torres - curriculum vitae`,
-          image: "https://i.ibb.co/4fgKW8D/Captura-de-pantalla-2023-09-12-a-la-s-00-02-50.png",
-        },
-        image: {
-          alt: "",
-        },
-      }}
-    />
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Matías Torres, desarrollador full stack y fundador de Vyneural SpA. Proyectos, experiencia, certificaciones y currículum en español e inglés."/>
+    <meta name="theme-color" content="#0a1020"/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <title>{makeTitle}</title>
+    <script is:inline>
+      (()=>{const r=document.documentElement;try{const l=localStorage.getItem('portfolio-language'),t=localStorage.getItem('portfolio-theme');if(l==='en'||l==='es')r.lang=l;if(t==='dark'||t==='light')r.dataset.theme=t;}catch{}})();
+    </script>
   </head>
   <body>
-    <Navbar />
-    <slot />
+    <a class="skip-link" href="#page-content"><span data-language="es">Saltar al contenido</span><span data-language="en">Skip to content</span></a>
+    <div aria-hidden="true" class="backdrop"><canvas id="webgl-background"></canvas></div>
+    <Navbar/>
+    <div id="page-content"><slot/></div>
     <Footer/>
-    <style is:global>
-      img {
-        content-visibility: auto;
-      }
-    </style>
+    <script src="/webgl-background.js" is:inline defer></script>
   </body>
 </html>

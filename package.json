@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "engines": {
-    "node": ">=18 <25"
+    "node": "24.x"
   },
   "dependencies": {
     "@astrojs/image": "^0.17.3",

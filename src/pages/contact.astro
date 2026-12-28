@@ -4,35 +4,34 @@ import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import Layout from "@layouts/Layout.astro";
 import { Icon } from "astro-icon";
-import { Picture } from "@astrojs/image/components";
-import QR from "../assets/qr.jpeg"
+import T from "@components/T.astro";
+
 ---
 
-<Layout title="Contact">
+<Layout title="Contacto" titleEn="Contact">
   <div class="pt-10 lg:pt-32">
 
     <Container>
       <Sectionhead>
-        <Fragment slot="title">Mi contacto</Fragment>
-        <Fragment slot="desc">Contacteme por cualquier consulta o para contratar mis servicios.</Fragment>
+        <Fragment slot="title"><T es="Mi contacto" en="Contact me"/></Fragment>
+        <Fragment slot="desc"><T es="Contáctame para cualquier consulta o para contratar mis servicios." en="Get in touch for inquiries or to discuss working together."/></Fragment>
       </Sectionhead>
       <div class="grid md:grid-cols-2 gap-10 mx-auto max-w-4xl mt-16">
         <div>
           <h2 class="font-medium text-2xl text-gray-800">WhatsApp</h2>
-          <Picture src={QR} alt="" widths={[100, 200, 400]} sizes="(max-width: 200px) 100vw, 200px"
-          />
+          <a href="https://wa.me/56928705620" target="_blank" rel="noopener noreferrer" class="action"><T es="Escríbeme por WhatsApp" en="Message me on WhatsApp"/> ↗</a>
           <div class="mt-5">
             <div class="flex items-center mt-2 space-x-2 text-gray-600">
               <Icon class="text-gray-400 w-4 h-4" name="uil:map-marker" />
-              <span>Chile, Coquimbo, La Serena.</span>
+              <span>La Serena, Coquimbo, Chile.</span>
             </div><div class="flex items-center mt-2 space-x-2 text-gray-600">
               <Icon class="text-gray-400 w-4 h-4" name="uil:envelope" /><a
-              href="mailto:hello@astroshipstarter.com"
+              href="mailto:matias.torres1812@gmail.com"
               >Matias.torres1812@gmail.com</a
               >
             </div><div class="flex items-center mt-2 space-x-2 text-gray-600">
               <Icon class="text-gray-400 w-4 h-4" name="uil:phone" /><a
-              href="tel:+1 (987) 4587 899">+56 9 4415 7085</a
+              href="tel:+56928705620">+56 9 2870 5620</a
               >
             </div>
           </div>

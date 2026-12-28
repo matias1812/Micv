@@ -1,19 +1,84 @@
 ---
-import Container from "@components/container.astro";
-import Features from "@components/features.astro";
-import Hero from "@components/hero.astro";
 import Layout from "@layouts/Layout.astro";
-import Projects from "./projectos/projects.astro";
-import Recomendations from "@components/recommendations.astro"
+import T from "@components/T.astro";
+import Recommendations from "@components/recommendations.astro";
+const skills=["JavaScript","TypeScript","React","HTML / CSS","Python","Flask","REST APIs","PostgreSQL","Git / GitHub","Expo","Astro","WebGL","Vite","Tailwind CSS"];
+const projects=[
+  {name:"Vyneural", code:"VN", href:"https://www.vyneural.cl/", es:"Aplicación web y Android de audio interactivo, ritmos binaurales y visualización en tiempo real.", en:"Interactive web and Android audio application with binaural beats and real-time visualization.", featured:true},
+  {name:"APHANES LAB",code:"3D",href:"https://aphanes-lab.vercel.app/",es:"Laboratorio educativo de física y astronomía en 3D, en desarrollo activo.",en:"An interactive 3D physics and astronomy education lab in active development.",featured:true},
+  {name:"CRM inmobiliario",nameEn:"Real estate CRM",code:"CRM",es:"Plataforma web a medida para gestionar propiedades, clientes y procesos comerciales. Proyecto en etapa de entrega.",en:"Custom web platform for property listings, client management and business workflows. Currently in delivery.",featured:true},
+  {name:"Teletubbie",code:"NC",href:"https://github.com/matias1812/teletubbie",es:"Proyecto colaborativo de No Country.",en:"Collaborative No Country project."},
+  {name:"Barbería",nameEn:"Barbershop",code:"WEB",href:"https://barberia-front.vercel.app/",es:"Sitio web para una barbería de La Serena.",en:"Website for a barbershop in La Serena."},
+  {name:"Paintball Manzanar",code:"PM",href:"https://paintballmanzanar.cl",es:"Sitio web de Paintball Manzanar, Valparaíso.",en:"Website for Paintball Manzanar, Valparaíso."},
+  {name:"Menú Web",nameEn:"Web Menu",code:"UI",href:"https://github.com/matias1812/the_king_burger",es:"Proyecto personal de menú digital.",en:"Personal digital menu project."},
+  {name:"Dataionic Mining",code:"DM",href:"https://metalurgia-git-main-matias1812s-projects.vercel.app",es:"Proyecto web para el sector minero.",en:"A web project for the mining sector."},
+];
+const experience=[
+  {es:"Fundador y desarrollador de software",en:"Founder & software developer",company:"Vyneural SpA",period:"2026 –",descEs:"Desarrollo de productos web, aplicaciones y software a medida.",descEn:"Web products, applications and custom software development."},
+  {es:"Pasantía de desarrollo",en:"Software development internship",company:"Globant Dojo",period:"2024",descEs:"Colaboración en proyectos de desarrollo remoto con JavaScript y Python.",descEn:"Remote project collaboration using JavaScript and Python."},
+  {es:"Desarrollador Full Stack",en:"Full Stack Developer",company:"Freelance",period:"2023–2024",descEs:"Aplicaciones web e integración de APIs.",descEn:"Web applications and API integrations."},
+  {es:"Simulación laboral",en:"Professional simulation",company:"No Country",period:"2023",descEs:"Desarrollo colaborativo y trabajo en equipo.",descEn:"Collaborative software development and teamwork."},
+];
 ---
-
-<Layout title="">
-  <div class="pt-14">
-    <Container>
-      <Hero />
-      <Features />
-      <Projects/>
-      <Recomendations/>
-    </Container>
-  </div>
+<Layout title="" titleEn="">
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><i class="status-dot"></i><T es="La Serena, Chile · Desarrollador" en="La Serena, Chile · Developer"/></div>
+        <h1><T es="Hola, soy Matías." en="Hi, I’m Matías."/><br/><strong><span data-language="es">Desarrollador<br/>Full Stack.</span><span data-language="en">Full Stack<br/>Developer.</span></strong></h1>
+        <p class="lead"><T es="Construyo productos digitales, interfaces interactivas y software a medida. Fundador de Vyneural SpA, con experiencia en desarrollo web, aplicaciones y proyectos científicos en 3D." en="I build digital products, interactive interfaces and custom software. Founder of Vyneural SpA, with practical experience in web development, applications and interactive 3D science projects."/></p>
+        <div class="hero-actions">
+          <a class="action primary" href="/Matias_Torres_Resume.pdf" download="Matias_Torres_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/></svg><T es="Descargar CV (inglés)" en="Download resume (English)"/></a>
+          <a class="action" href="/MatiasT.b51b4c5a.pdf.pdf" download="Matias_Torres_CV_ES.pdf"><T es="CV en español" en="Spanish resume"/></a>
+          <a class="action" href="/contact/"><T es="Contáctame" en="Contact me"/> <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-socials"><a href="https://github.com/matias1812" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/matias-torres-developer-freelance/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit"></div><div class="orbit second"></div>
+        <div class="code-card">
+          <div class="code-top"><i></i><i></i><i></i><span>matias.ts</span></div>
+          <pre><span class="syntax">const</span> developer = &#123;
+  name: <span class="code-green">"Matías Torres"</span>,
+  role: <span class="code-green">"Full Stack"</span>,
+  company: <span class="code-green">"Vyneural"</span>,
+  location: <span class="code-green">"Chile"</span>,
+  building: [<span class="code-green">"web"</span>, <span class="code-green">"3D"</span>]
+&#125;;</pre>
+          <div class="code-foot"><T es="● Construyendo tecnología útil" en="● Building useful technology"/></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="skills">
+      <span class="section-label">01 / <T es="Tecnologías" en="Technologies"/></span>
+      <h2><T es="Mi stack de desarrollo" en="My development stack"/></h2>
+      <p class="section-intro"><T es="Herramientas que utilizo para crear experiencias web, integraciones y aplicaciones." en="Tools I use to create web experiences, integrations and applications."/></p>
+      <div class="tech-list">{skills.map(s=><span>{s}</span>)}</div>
+    </section>
+    <section class="section" id="projects">
+      <span class="section-label">02 / Portfolio</span>
+      <h2><T es="Proyectos seleccionados" en="Selected projects"/></h2>
+      <p class="section-intro"><T es="Software, experiencias interactivas y trabajos realizados durante mi trayectoria." en="Software, interactive experiences and work developed throughout my career."/></p>
+      <div class="grid-projects">
+        {projects.map(p=>{
+          const inner = <><span class="card-icon" aria-hidden="true">{p.code}</span><h3>{p.nameEn?<T es={p.name} en={p.nameEn}/>:p.name}</h3><p><T es={p.es} en={p.en}/></p><span class="card-end">{p.href?<T es="Ver proyecto ↗" en="View project ↗"/>:<T es="Proyecto privado" en="Private project"/>}</span></>;
+          return p.href?<a class:list={["project-card",p.featured&&"featured"]} href={p.href} target="_blank" rel="noopener noreferrer">{inner}</a>:<article class:list={["project-card",p.featured&&"featured"]}>{inner}</article>;
+        })}
+      </div>
+    </section>
+    <section class="section" id="experience">
+      <span class="section-label">03 / <T es="Experiencia" en="Experience"/></span>
+      <h2><T es="Mi trayectoria" en="My journey"/></h2>
+      <div class="timeline">
+        {experience.map(e=><article><time>{e.period}</time><h3><T es={e.es} en={e.en}/></h3><strong>{e.company}</strong><p><T es={e.descEs} en={e.descEn}/></p></article>)}
+      </div>
+    </section>
+    <section class="section" id="education">
+      <span class="section-label">04 / <T es="Formación" en="Education"/></span>
+      <h2><T es="Aprendizaje continuo" en="Continuous learning"/></h2>
+      <p class="section-intro"><T es="Full Stack JavaScript • Desafío Latam · Meta Front-End Developer • Coursera · Formación adicional en React, Redux y TypeScript." en="Full Stack JavaScript • Desafío Latam · Meta Front-End Developer • Coursera · Additional training in React, Redux and TypeScript."/></p>
+      <a class="action" href="/certificados/"><T es="Ver certificados" en="View certificates"/> ↗</a>
+    </section>
+    <Recommendations/>
+  </main>
 </Layout>

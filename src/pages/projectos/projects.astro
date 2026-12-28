@@ -1,11 +1,12 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import T from "@components/T.astro";
+import ProjectCards from "@components/ProjectCards.astro";
 ---
 <Layout title="Proyectos" titleEn="Projects">
   <main class="shell" style="padding-top:70px;padding-bottom:70px">
     <h1 class="text-5xl font-bold"><T es="Mis proyectos" en="My projects"/></h1>
     <p class="lead" style="margin-top:20px"><T es="Explora mis proyectos en el portafolio principal." en="Explore my projects in the main portfolio."/></p>
-    <a class="action primary" href="/#projects"><T es="Ver proyectos" en="View projects"/> ↗</a>
+    <div style="margin-top:32px"><ProjectCards/></div>
   </main>
 </Layout>

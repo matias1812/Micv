@@ -1,0 +1,15 @@
+---
+import T from './T.astro';
+import {projects} from '../utils/projects';
+---
+<div class="grid-projects">
+ {projects.map(p=><a class="project-card showcase-card" href={`/proyectos/${p.slug}/`}>
+    <div class="project-cover"><img src={p.slides[0].src} alt="" loading="lazy" decoding="async" width="1200" height="750" /></div>
+    <div class="project-body">
+      <div class:list={['project-brand',p.logoStyle]}><img src={p.logo} alt={p.name} loading="lazy" /></div>
+      <span class="project-kicker"><T es={p.typeEs} en={p.typeEn}/></span>
+      <h3>{p.name}</h3><p><T es={p.es} en={p.en}/></p>
+      <div class="project-bottom"><span class="project-status"><T es={p.statusEs} en={p.statusEn}/></span><span class="card-end"><T es="Ver detalles →" en="View details →"/></span></div>
+    </div>
+ </a>)}
+</div>

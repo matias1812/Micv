@@ -1,0 +1,37 @@
+---
+import Layout from '@layouts/Layout.astro';
+import T from '@components/T.astro';
+import {projects} from '../../utils/projects';
+export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}))}
+const {project:p}=Astro.props;
+---
+<Layout title={p.name} titleEn={p.name}>
+ <main class="shell project-detail">
+  <a class="back-link" href="/#projects"><T es="← Volver al portafolio" en="← Back to portfolio"/></a>
+  <header class="project-detail-header">
+   <div><span class="section-label"><T es={p.typeEs} en={p.typeEn}/></span>
+    <div class:list={['detail-brand',p.logoStyle]}><img src={p.logo} alt={p.name}/></div>
+    <h1>{p.name}</h1><p class="lead"><T es={p.es} en={p.en}/></p>
+    <div class="hero-actions"><a class="action primary" href={p.href} target="_blank" rel="noopener noreferrer"><T es="Visitar sitio web ↗" en="Visit website ↗"/></a>
+     {'store' in p && <a class="action" href={p.store} target="_blank" rel="noopener noreferrer">Google Play ↗</a>}
+    </div>
+   </div>
+   <div class="detail-meta"><span class="section-label"><T es="Estado del proyecto" en="Project status"/></span><strong><T es={p.statusEs} en={p.statusEn}/></strong><span class="section-label"><T es="Tecnologías" en="Technologies"/></span><div class="tech-list">{p.tech.map(t=><span>{t}</span>)}</div></div>
+  </header>
+  <section class="project-gallery" aria-roledescription="carousel" aria-label="Capturas / Screenshots">
+   <div class="gallery-stage">
+    {p.slides.map((slide,i)=><figure class="gallery-slide" hidden={i!==0}><img src={slide.src} alt={slide.es} width="1200" height="750" loading="eager" decoding="async"/><figcaption><T es={slide.es} en={slide.en}/></figcaption></figure>)}
+   </div>
+   <div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Anterior / Previous">←</button><div class="gallery-dots">{p.slides.map((_,i)=><button type="button" class="gallery-dot" data-index={i} aria-label={`Imagen / Image ${i+1}`} aria-current={i===0?'true':'false'}></button>)}</div><span class="gallery-count" aria-live="polite">1 / {p.slides.length}</span><button type="button" class="gallery-next" aria-label="Siguiente / Next">→</button></div>
+  </section>
+  <section class="section detail-about"><h2><T es="Sobre el proyecto" en="About the project"/></h2><p class="lead"><T es={p.detailEs} en={p.detailEn}/></p><div class="detail-features">{p.features.map(([es,en])=><div><span aria-hidden="true">✦</span><T es={es} en={en}/></div>)}</div></section>
+ </main>
+</Layout>
+<script>
+ for(const gallery of document.querySelectorAll<HTMLElement>('.project-gallery')){
+  const slides=[...gallery.querySelectorAll<HTMLElement>('.gallery-slide')], dots=[...gallery.querySelectorAll<HTMLButtonElement>('.gallery-dot')];let current=0;
+  function show(i:number){current=(i+slides.length)%slides.length;slides.forEach((el,k)=>el.hidden=k!==current);dots.forEach((el,k)=>el.setAttribute('aria-current',String(k===current)));gallery.querySelector('.gallery-count')!.textContent=`${current+1} / ${slides.length}`;}
+  gallery.querySelector('.gallery-prev')?.addEventListener('click',()=>show(current-1));gallery.querySelector('.gallery-next')?.addEventListener('click',()=>show(current+1));dots.forEach((el,k)=>el.addEventListener('click',()=>show(k)));
+  gallery.addEventListener('keydown',(event)=>{if(event.key==='ArrowRight'){event.preventDefault();show(current+1)}else if(event.key==='ArrowLeft'){event.preventDefault();show(current-1)}});
+ }
+</script>

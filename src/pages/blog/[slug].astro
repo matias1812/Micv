@@ -65,7 +65,7 @@ const { Content } = await entry.render();
     <div class="flex justify-center items-center">
     </div>
     <div class="mx-auto prose prose-lg mt-6 max-w-3xl">
-      <div data-language="es" lang="es"><Content/></div><div data-language="en" lang="en">{posts[entry.data.title] ? posts[entry.data.title].body.map(paragraph=><p>{paragraph}</p>) : <p>Original article in Spanish.</p>}</div>
+      <div data-language="es" lang="es"><Content/></div><div data-language="en" lang="en">{posts[entry.data.title] ? posts[entry.data.title].body.map(paragraph=><p>{paragraph}</p>) : <p>Original article in Spanish.</p>}{entry.slug==="vyneural-spa" && <p><a href="https://play.google.com/store/apps/details?id=com.vyneural.bineural">Google Play</a> · <a href="/proyectos/aphanes-lab/">APHANES LAB</a> · <a href="/#projects">View my projects</a></p>}</div>
     </div>
     {entry.data.href && (
       <div class="flex flex-row items-center justify-center mt-4">
@@ -75,8 +75,8 @@ const { Content } = await entry.render();
           href={entry.data.href}
           class="flex flex-row items-center justify-center w-[15rem]"
           target="_blank">
-          <Icon class="text-white w-10 h-10 m-1" name="bx:bxl-github" />
-          <T es="Repositorio del proyecto" en="Project repository"/>
+          {entry.data.href.includes("github.com") && <Icon class="text-white w-10 h-10 m-1" name="bx:bxl-github" />}
+          {entry.data.href.includes("github.com") ? <T es="Repositorio del proyecto" en="Project repository"/> : <T es="Visitar sitio web ↗" en="Visit website ↗"/>}
         </Link>
       </div>
     )}

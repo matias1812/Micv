@@ -28,14 +28,16 @@ const recommendations = [
   <h2><T es="Recomendaciones" en="Recommendations"/></h2>
   <div class="quotes">
     {recommendations.map(rec=><article class="quote">
-      <a href={rec.url} target="_blank" rel="noopener noreferrer">{rec.name} ↗</a>
-      <p class="text-sm">{rec.relationship}</p>
+      <header class="quote-head"><a href={rec.url} target="_blank" rel="noopener noreferrer">{rec.name} ↗</a>
+      <p class="text-sm">{rec.relationship}</p></header>
+      <div class="quote-scroll" tabindex="0" aria-label="Testimonio completo / Full recommendation">
       <blockquote>
          <p data-language="es">“{rec.content}”</p>
          <p data-language="en">{rec.id===2 ? "Summary of the original Spanish recommendation: Iván highlighted Matías’s commitment, creativity, JavaScript and React skills, ability to solve technical problems, and collaboration during his Globant internship." : "Summary of the original Spanish recommendation: Justo Miguel highlighted Matías’s talent and dedication as a front-end developer, his positive attitude, willingness to learn and strong practical web development skills."}</p>
       </blockquote>
       <details data-language="en"><summary>Read the original Spanish recommendation</summary><p lang="es">“{rec.content}”</p></details>
-      <p class="text-sm"><T es={rec.date} en={rec.id===2?"July 26, 2024 · Internship mentor":"July 24, 2024 · Direct supervisor"}/></p>
+      </div>
+      <footer class="quote-footer"><p class="text-sm"><T es={rec.date} en={rec.id===2?"July 26, 2024 · Internship mentor":"July 24, 2024 · Direct supervisor"}/></p></footer>
     </article>)}
   </div>
 </section>

@@ -2,6 +2,14 @@ export const certNames:Record<string,string> = {
 "0":"Meta Front-End Developer","1":"Professional Software Development Foundations","2":"Full Stack","3":"Advanced React 1","4":"React Redux Essentials","5":"React Hooks Essentials","6":"TypeScript Essentials","7":"Advanced TypeScript"
 };
 export const posts:Record<string,{title:string,category:string,summary:string,body:string[]}> = {
+"Vyneural SpA: de la idea al producto": {title:"Vyneural SpA: from idea to product",category:"Entrepreneurship and technology",summary:"Building digital products and custom software from La Serena, Chile.",body:[
+"One of the most important steps in my career has been founding Vyneural SpA, a technology company in La Serena, Chile. My goal is to turn ideas into digital products, from interactive experiences to platforms that solve practical needs.",
+"Vyneural.cl is our interactive audio product. It lets users explore binaural beats generated in real time and customize experiences in a browser. It is also available as an Android app on Google Play. Building the product has taught me to work with interfaces, digital audio, visualization and the challenges of maintaining a real application. Our approach is exploration, not unsupported medical promises.",
+"APHANES LAB represents another part of Vyneural's vision: an interactive 3D physics and astronomy laboratory where students and curious people can experiment with documented scientific models, understand their limitations and explore phenomena.",
+"Alongside our own products, we develop custom software, integrations and web management platforms for businesses. Ocaranza Propiedades is one example, currently in delivery.",
+"This stage has taught me that building technology alone is not enough: we must listen, test, document and improve. My goal is to continue creating useful, accessible products with their own identity from Chile's Coquimbo Region."
+]},
+
 "Desafio latam y mis inicios": {title:"Desafío Latam and my beginnings",category:"Getting started with programming",summary:"Learning the fundamentals of full-stack development.",body:[
 "It all began in February 2023 when I joined Desafío Latam’s full-stack course. There I built the foundations of my journey in programming.",
 "Tools and skills: Visual Studio Code, HTML5, CSS, JavaScript, SQL, Postman, PostgreSQL, React, Express, Vite and Bootstrap, as well as problem solving, teamwork, debugging and GitHub.",

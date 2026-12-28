@@ -1,0 +1,18 @@
+---
+import {Icon} from 'astro-icon';
+import T from './T.astro';
+const stack=[['Vite','vite'],['React','react'],['JavaScript','javascript'],['TypeScript','typescript'],['HTML5','html5'],['CSS3','css3'],['Tailwind CSS','tailwindcss'],['Expo','expo'],['Python','python'],['Flask','flask'],['PostgreSQL','postgresql'],['GitHub','github'],['Astro','astro'],['WebGL','webgl']];
+---
+<div class="tech-carousel-wrap">
+  <div class="tech-carousel" aria-label="Stack" tabindex="0">
+    {[0,1].map(n=><div class="tech-track" aria-hidden={n===1?'true':undefined}>
+      {stack.map(([name,icon])=><div class="tech-slide"><span class="tech-logo"><Icon name={`simple-icons:${icon}`}/></span><span>{name}</span></div>)}
+    </div>)}
+  </div>
+  <button type="button" class="tech-pause" aria-pressed="false"><span class="pause-label"><T es="Pausar carrusel" en="Pause carousel"/></span><span class="resume-label" hidden><T es="Reanudar carrusel" en="Resume carousel"/></span></button>
+</div>
+<script>
+ for(const button of document.querySelectorAll<HTMLButtonElement>('.tech-pause')){
+  button.addEventListener('click',()=>{const paused=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(paused));button.closest('.tech-carousel-wrap')?.classList.toggle('is-paused',paused);button.querySelector<HTMLElement>('.pause-label')!.hidden=paused;button.querySelector<HTMLElement>('.resume-label')!.hidden=!paused;});
+ }
+</script>

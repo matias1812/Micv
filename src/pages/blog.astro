@@ -31,7 +31,7 @@ publishedBlogEntries.sort(function (a, b) {
             <li>
               <a href={`/blog/${blogPostEntry.slug}`}>
                 <div class="grid md:grid-cols-2 gap-5 md:gap-10 items-center">
-                  <img src={blogPostEntry.data.image.src} alt={blogPostEntry.data.image.alt} loading="lazy" class="blog-cover w-full rounded-md" />
+                  <img src={blogPostEntry.data.image.src} alt={blogPostEntry.data.image.alt} loading="lazy" class:list={["blog-cover w-full rounded-md",blogPostEntry.slug==="vyneural-spa"&&"blog-brand-cover"]} />
                   <div>
                     <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
                       <T es={blogPostEntry.data.category} en={posts[blogPostEntry.data.title]?.category ?? blogPostEntry.data.category}/>
@@ -65,4 +65,5 @@ publishedBlogEntries.sort(function (a, b) {
 </Layout>
 <style>
 .blog-cover{aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line);background:var(--panel);}
+.blog-brand-cover{object-fit:contain;padding:clamp(22px,6vw,54px);background:radial-gradient(ellipse at 50% 46%,#252744 0,#101322 65%,#0c101b 100%);}
 </style>

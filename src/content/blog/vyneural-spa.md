@@ -2,8 +2,8 @@
 draft: false
 title: "Vyneural SpA: de la idea al producto"
 image:
-    src: "/projects/vyneural-home.webp"
-    alt: "Sitio web de Vyneural, experiencias de audio interactivas"
+    src: "/projects/vyneural-logo.png"
+    alt: "Logo oficial de Vyneural"
 href: "https://www.vyneural.cl/"
 publishDate: "2026-12-28"
 category: "Emprendimiento y tecnología"
